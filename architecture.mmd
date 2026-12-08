@@ -1,0 +1,29 @@
+flowchart TB
+    UX["1 · Aletheia workspace<br/>Desktop and TUI · case record · human review"]
+    RUN["2 · Synesis runtime<br/>sessions · scheduling · recovery"]
+    DOM["3 · Research intelligence<br/>Diakrisis · Rhegma · Nous"]
+    GW["4 · Capability infrastructure<br/>registry · policy · gateways · supervision"]
+    INS["5 · Independent instruments<br/>Ataxia · SAT · Tekmerion"]
+    ENV["6 · Execution environments<br/>local workers · isolated VMs · managed labs"]
+    ARCH[("Evidence archive<br/>artifacts and provenance")]
+    MODEL["Approved model providers<br/>local or hosted"]
+
+    UX -->|approved assignment| RUN
+    DOM -->|versioned expertise package| RUN
+    RUN -->|result references and run status| UX
+    RUN -->|bounded request| GW
+    GW -->|authorized invocation| INS
+    GW -->|approved context| MODEL
+    INS -->|execute within assigned environment| ENV
+    GW -->|automatic invocation receipt| ARCH
+    INS -->|evidence via Tekmerion| ARCH
+    UX -->|retrieve by reference| ARCH
+
+    classDef workspace fill:#4b3483,color:#fff,stroke:#ac9cce
+    classDef runtime fill:#244979,color:#fff,stroke:#85a4cc
+    classDef domain fill:#704922,color:#fff,stroke:#c49b71
+    classDef instrument fill:#215c51,color:#fff,stroke:#79b2a7
+    class UX workspace
+    class RUN,GW runtime
+    class DOM domain
+    class INS instrument
